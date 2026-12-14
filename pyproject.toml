@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-quality-gate"
+version = "0.1.0"
+description = "Deterministic CSV gate that rejects stale, weak, or non-buying leads before outreach."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ravi Shanker Chaturvedi" }]
+keywords = ["lead-qualification", "sales-ops", "csv", "data-quality", "ai-agents", "outreach", "buying-signals", "guardrails", "prospecting", "pipeline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Ravishankerchaturvedi/lead-quality-gate"
+Issues = "https://github.com/Ravishankerchaturvedi/lead-quality-gate/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+lead-quality-gate = "lead_quality_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lead_quality_gate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
